@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Создать задачу</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input name="title" class="form-control mb-2" placeholder="Название">
+
+    <textarea name="description" class="form-control mb-2" placeholder="Описание"></textarea>
+
+    <button class="btn btn-primary">Создать</button>
+</form>
+
+{% endblock %}

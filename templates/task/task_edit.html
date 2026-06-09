@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Редактировать</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <input name="title" value="{{ task.title }}" class="form-control mb-2">
+
+    <textarea name="description" class="form-control mb-2">{{ task.description }}</textarea>
+
+    <label>
+        <input type="checkbox" name="completed" {% if task.completed %}checked{% endif %}>
+        Выполнено
+    </label>
+
+    <button class="btn btn-success mt-2">Сохранить</button>
+</form>
+
+{% endblock %}
